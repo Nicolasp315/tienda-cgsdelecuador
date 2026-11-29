@@ -228,9 +228,12 @@
                 <li>Seguimiento post-aplicación en terreno.</li>
               </ul>
             </div>
-            <button class="btn-cotizar-general" onclick="abrirWhatsappGeneral()" style="width: 100%; text-align: center; padding: 12px; font-weight: 600;">
+            <!-- Enlace real, no un botón con window.open: los bloqueadores de
+                 ventanas emergentes y el navegador interno de WhatsApp se comen
+                 el window.open y el clic no hace nada. -->
+            <a class="btn-cotizar-general" href="https://wa.me/593963518696?text=%C2%A1Hola%21%20Quiero%20agendar%20una%20Visita%20T%C3%A9cnica%20Zamorana.%20Cultivo%3A%20______.%20Superficie%3A%20______%20hect%C3%A1reas.%20Etapa%3A%20______." target="_blank" rel="noopener" style="width: 100%; text-align: center; padding: 12px; font-weight: 600; text-decoration: none;">
               Agendar Visita por WhatsApp
-            </button>
+            </a>
           </div>
         </article>
 
@@ -252,9 +255,9 @@
                 <li>Interpretación de resultados y plan de fertilización con abono orgánico bioestimulante.</li>
               </ul>
             </div>
-            <button class="btn-cotizar-general" onclick="abrirWhatsappGeneral()" style="width: 100%; text-align: center; padding: 12px; font-weight: 600;">
+            <a class="btn-cotizar-general" href="https://wa.me/593963518696?text=%C2%A1Hola%21%20Quiero%20solicitar%20un%20An%C3%A1lisis%20de%20Suelo.%20Cultivo%3A%20______.%20Superficie%3A%20______%20hect%C3%A1reas.%20Provincia%3A%20______." target="_blank" rel="noopener" style="width: 100%; text-align: center; padding: 12px; font-weight: 600; text-decoration: none;">
               Solicitar Análisis por WhatsApp
-            </button>
+            </a>
           </div>
         </article>
   <!-- LA CALIBRACIÓN: los 4 pasos como procedimiento, no como tarjetas.
