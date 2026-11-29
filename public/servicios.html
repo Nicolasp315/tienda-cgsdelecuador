@@ -42,13 +42,11 @@
   <meta name="twitter:description" content="Visita Técnica Zamorana y Análisis de Suelos para la agricultura ecuatoriana.">
   <meta name="twitter:image" content="https://cgsdelecuador.com/img/producto-visita-tecnica.jpg">
 
-  <link rel="stylesheet" href="styles.css?v=2.3">
+  <link rel="stylesheet" href="styles.css?v=4.2">
   <style>
-    .header {
-      border-bottom: 2px solid rgba(0, 0, 0, 0.6);
-    }
-
-    /* Layout de servicios en grid vertical */
+    /* Layout de servicios en grid vertical.
+       El vocabulario visual (placa, grabado, hairlines) vive en styles.css;
+       acá solo queda la composición de esta página. */
     .seccion-servicios {
       padding: 60px 0 80px 0;
       background: var(--bg-light);
@@ -58,6 +56,8 @@
     .servicios-titulo {
       text-align: center;
       color: var(--primary-dark);
+      font-family: var(--fuente-rotulo);
+      letter-spacing: 0.01em;
       font-size: 2.2rem;
       margin-bottom: 10px;
     }
@@ -77,14 +77,12 @@
       margin: 0 auto;
     }
 
-    /* Tarjeta Horizontal Limpia */
+    /* Tarjeta horizontal: plancha rotulada, sin radio ni sombra difusa. */
     .servicio-card-horizontal {
       display: flex;
       flex-direction: row;
       background: #ffffff;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--placa-media);
       overflow: hidden;
       min-height: 280px;
     }
@@ -92,7 +90,7 @@
     .servicio-img-col {
       flex: 1;
       max-width: 40%;
-      background: #f8fafc;
+      background: var(--placa-papel);
     }
 
     .servicio-img-col img {
@@ -118,7 +116,9 @@
 
     /* Era <h3> saltando el nivel desde el <h1> de la pagina */
     .servicio-nombre {
-      color: #2e7d32;
+      font-family: var(--fuente-rotulo);
+      color: var(--grabado);
+      letter-spacing: 0.01em;
       font-size: 1.6rem;
       margin-bottom: 12px;
       font-weight: 700;
@@ -185,7 +185,7 @@
           <img src="img/logo.jpg" alt="" class="logo">
           <div class="empresa-info">
             <div class="empresa-nombre">CGS DEL ECUADOR</div>
-            <p>🌱 Soluciones y Productos para el Campo 🌾</p>
+            <p>Soluciones y Productos para el Campo</p>
           </div>
         </div>
         <nav class="header-right" aria-label="Principal">
@@ -198,6 +198,7 @@
   </header>
 
   <!-- SECCIÓN PRINCIPAL DE SERVICIOS -->
+   
   <main id="contenido" class="seccion-servicios">
     <div class="container">
       <h1 class="servicios-titulo">
@@ -256,7 +257,55 @@
             </button>
           </div>
         </article>
+  <!-- LA CALIBRACIÓN: los 4 pasos como procedimiento, no como tarjetas.
+       Todo dato de esta sección sale de public/productos.json. -->
+  <section class="pasos-calibracion">
+    <div class="container">
+      <h2 class="pasos-calibracion__titulo">Nutrición a la medida de tu suelo</h2>
+      <p class="pasos-calibracion__bajada">Así se fija la nutrición de tu cultivo. El paso 1 lo hacemos con la <a href="servicios.html">toma de muestras guiada</a>; el paso 2 lo cierra un especializta con tu análisis en la mano.</p>
 
+      <ol class="pasos-lista">
+        <li class="paso paso--01">
+          <div class="paso__cabecera">
+            <span class="paso__boquilla" aria-hidden="true"></span>
+            <span class="paso__numero">01</span>
+            <span class="paso__nombre">Medir el suelo</span>
+          </div>
+          <p class="paso__texto">Toma de muestras guiada por el técnico y evaluación química y física del terreno. Sin este paso, cualquier dosis es una adivinanza.</p>
+          <p class="paso__lectura">pH &middot; MO % &middot; N &middot; P &middot; K &middot; microelementos</p>
+        </li>
+        <li class="paso paso--02">
+          <div class="paso__cabecera">
+            <span class="paso__boquilla" aria-hidden="true"></span>
+            <span class="paso__numero">02</span>
+            <span class="paso__nombre">Fijar la dosis</span>
+          </div>
+          <p class="paso__texto">Nuestro equipo técnico define tu necesidad en base al análisi previo. Es la conversación que cierra el pedido.</p>
+          <p class="paso__lectura">Dosificación &middot;Frecuencia de uso &middot; Ajustes por estrés</p>
+        </li>
+        <li class="paso paso--03">
+          <div class="paso__cabecera">
+            <span class="paso__boquilla" aria-hidden="true"></span>
+            <span class="paso__numero">03</span>
+            <span class="paso__nombre">Aplicar</span>
+          </div>
+          <p class="paso__texto">La vía de aplicación cambia con el producto y con el estado del cultivo: al suelo, por el riego o al follaje.</p>
+          <p class="paso__lectura">Foliar &middot; Radicular &middot; Fertirrigación</p>
+        </li>
+        <li class="paso paso--04">
+          <div class="paso__cabecera">
+            <span class="paso__boquilla" aria-hidden="true"></span>
+            <span class="paso__numero">04</span>
+            <span class="paso__nombre">Evaluar</span>
+          </div>
+          <p class="paso__texto">El seguimiento se hace en las etapas que definen el rendimiento. Con lo que se ve en campo se ajusta la siguiente aplicación.</p>
+          <p class="paso__lectura">Establecimiento &middot; Floración &middot; Llenado</p>
+        </li>
+      </ol>
+
+      <p class="pasos-cierre">Las dosis dependen del cultivo y del análisis. La referencia técnica completa está en la <a href="bioestimulantes.html">guía de nutrición vegetal</a>.</p>
+    </div>
+  </section>
       </div>
     </div>
   </main>
@@ -271,8 +320,8 @@
         </div>
         <div class="footer-section">
           <p class="footer-heading">Atención al Cliente</p>
-          <p>📍 Balzar, Guayas, Ecuador</p>
-          <p>✉️ contacto@cgsdelecuador.com</p>
+          <p>Balzar, Guayas, Ecuador</p>
+          <p>contacto@cgsdelecuador.com</p>
         </div>
         <div class="footer-section">
           <p class="footer-heading">Horarios de Atención</p>

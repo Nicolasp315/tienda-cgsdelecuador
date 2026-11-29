@@ -92,32 +92,10 @@
   }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=2.3">
-  <style>
-    .header {
-      border-bottom: 2px solid rgba(0, 0, 0, 0.6);
-    }
-
-    /* Grid responsivo de 3 columnas para lograr simetría */
-    .beneficios-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-      margin: 35px 0;
-    }
-
-    @media (max-width: 992px) {
-      .beneficios-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .beneficios-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css?v=4.2">
+  <!-- La retícula de beneficios vive en styles.css, con las hairlines de 1px y
+       el ancho de columna mínimo. Antes esta página la pisaba desde un bloque
+       <style> con `gap: 25px`, que borraba el grabado. -->
 </head>
 <body>
 
@@ -131,7 +109,7 @@
           <img src="img/logo.jpg" alt="" class="logo">
           <div class="empresa-info">
             <div class="empresa-nombre">CGS DEL ECUADOR</div>
-            <p>🌱 Soluciones y Productos para el Campo 🌾</p>
+            <p>Soluciones y Productos para el Campo</p>
           </div>
         </div>
         <nav class="header-right" aria-label="Principal">
@@ -160,37 +138,37 @@
           
           <!-- TARJETA 1 -->
           <div class="beneficio-card">
-            <h3>🌱 Desarrollo Radicular</h3>
+            <h3>Desarrollo Radicular</h3>
             <p>Promueve raíces más profundas y densas, mejorando la capacidad de anclaje de la planta y la asimilación eficiente del agua en el suelo.</p>
           </div>
 
           <!-- TARJETA 2 -->
           <div class="beneficio-card">
-            <h3>🧪 Nutrición Vegetal Integral</h3>
+            <h3>Nutrición Vegetal Integral</h3>
             <p>Optimiza la absorción de macro y micronutrientes esenciales, potenciando el equilibrio fisiológico de la planta en cada etapa fenológica.</p>
           </div>
 
           <!-- TARJETA 3 -->
           <div class="beneficio-card">
-            <h3>🍂 Acondicionador de Suelo</h3>
+            <h3>Acondicionador de Suelo</h3>
             <p>Regenera la estructura física del terreno, incrementa la retención de humedad y revitaliza la microbiología aeróbica del suelo.</p>
           </div>
 
           <!-- TARJETA 4 -->
           <div class="beneficio-card">
-            <h3>🌸 Floración Vigorosa</h3>
+            <h3>Floración Vigorosa</h3>
             <p>Estimula una inducción floral uniforme, mejorando la viabilidad del polen y reduciendo significativamente la caída prematura de flores.</p>
           </div>
 
           <!-- TARJETA 5 -->
           <div class="beneficio-card">
-            <h3>🍅 Cuaje y Llenado de Fruto</h3>
+            <h3>Cuaje y Llenado de Fruto</h3>
             <p>Asegura un cuaje efectivo de frutos e incrementa el calibre, peso y homogeneidad de la cosecha final.</p>
           </div>
 
           <!-- TARJETA 6 -->
           <div class="beneficio-card">
-            <h3>🛡️ Recuperación y Tolerancia al Estrés</h3>
+            <h3>Recuperación y Tolerancia al Estrés</h3>
             <p>Aporta aminoácidos clave para superar rápidamente condiciones adversas como sequías, salinidad o estrés abiótico.</p>
           </div>
 
@@ -200,7 +178,7 @@
           <h2>Formulación de Abono Orgánico Bioestimulante y Asesoría Zamorana</h2>
           <p>En <strong>CGS Del Ecuador</strong>, nuestros ingenieros Zamoranos formulan programas de <strong>nutrición vegetal</strong> y aplican el <strong>abono orgánico bioestimulante</strong> como <strong>acondicionador de suelo</strong> según los requerimientos específicos de tu plantación para maximizar el rendimiento en <strong>floración</strong> y <strong>cuaje</strong>.</p>
           <button class="btn-cotizar-general" onclick="abrirWhatsappGeneral()" style="margin-top: 15px;">
-            📲 Consultar con un Ingeniero Zamorano
+            Consultar con un Ingeniero Zamorano
           </button>
         </div>
       </article>
@@ -249,8 +227,8 @@
         </div>
         <div class="footer-section">
           <p class="footer-heading">Atención al Cliente</p>
-          <p>📍 Balzar, Guayas, Ecuador</p>
-          <p>✉️ contacto@cgsdelecuador.com</p>
+          <p>Balzar, Guayas, Ecuador</p>
+          <p>contacto@cgsdelecuador.com</p>
         </div>
         <div class="footer-section">
           <p class="footer-heading">Horarios de Atención</p>

@@ -41,13 +41,11 @@
   <meta name="twitter:description" content="Abono orgánico bioestimulante y fertilizantes para el desarrollo eficiente de tus cultivos en Ecuador.">
   <meta name="twitter:image" content="https://cgsdelecuador.com/img/logo.jpg">
 
-  <link rel="stylesheet" href="styles.css?v=2.3">
+  <!-- Preload del único corte que bloquea la lectura del H1. Los otros dos
+       subsets entran con font-display: swap. Todo se sirve desde este dominio. -->
+  <link rel="preload" href="fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=4.2">
   <style>
-    /* Borde negro para separar el header del fondo verde */
-    .header {
-      border-bottom: 2px solid rgba(0, 0, 0, 0.6);
-    }
-    
     /* Indicador de deslizamiento (Puntos) */
     .dots-indicator {
       display: none; /* Oculto en PC por defecto */
@@ -181,7 +179,7 @@
           <img src="img/logo.jpg" alt="" class="logo">
           <div class="empresa-info">
             <div class="empresa-nombre">CGS DEL ECUADOR</div>
-            <p>🌱 Abono Orgánico Bioestimulante y Asesoría 🌾</p>
+            <p>Abono Orgánico Bioestimulante y Asesoría</p>
           </div>
         </div>
         <nav class="header-right" aria-label="Principal">
@@ -195,39 +193,48 @@
 
   <main id="contenido">
 
-  <!-- SECCIÓN INICIO CON H1 ÚNICO Y KEYWORD PRINCIPAL -->
+  <!-- SECCIÓN INICIO CON H1 ÚNICO Y KEYWORD PRINCIPAL
+       Primer viewport = la tesis: una placa rotulada, un cuadrante con la aguja
+       fuera de rango y los 4 pasos del plan. No es un hero con degradado. -->
   <section class="hero-inicio">
-    <div class="container" style="text-align: center;">
-      <h1 class="hero-title">Abono Orgánico Bioestimulante de Formulación Propia</h1>
-      <p class="hero-subtitle">CGS Del Ecuador: más raíces, mayor floración y buen cuaje para tus cultivos. Formulación propia producida en Balzar (Guayas), con ingeniería graduada de la Escuela Agrícola Panamericana El Zamorano y envíos a domicilio a todas las provincias.</p>
-      <div class="hero-actions">
-        <a href="productos.html" class="btn-cotizar-general hero-btn">🌾 Ver Catálogo</a>
-        <a href="bioestimulantes.html" class="btn-cotizar-general hero-btn">🧪 Conocer el Abono Orgánico Bioestimulante</a>
+    <div class="container">
+
+      <div class="hero-cuerpo">
+
+        <div class="hero-tesis">
+          <h1 class="hero-title">Abono Orgánico Bioestimulante</h1>
+          <p class="hero-subtitle">CGS Del Ecuador: raíces mas fuertes, mayor floración y buen cuaje para tus cultivos. Formulación producida por ingenieros de la Escuela Agrícola Panamericana El Zamorano. Envíos a domicilio a todas las provincias.</p>
+          <p class="hero-origen">Presentación 20 L &middot; Seguimiento constante &middot; Analisis Técnico Zamorano</p>
+          <div class="hero-actions">
+            <a href="servicios.html" class="btn-cotizar-general hero-btn">Medir mi suelo</a>
+            <a href="productos.html" class="hero-btn hero-btn--hueco">Ver catálogo</a>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
+
+
   <!-- 2. ¿POR QUÉ CONFIAR EN CGS DEL ECUADOR? -->
   <section class="propuesta-valor" style="padding: 40px 0;">
     <div class="container">
-      <h2 style="text-align: center; color: var(--primary-dark); margin-bottom: 25px; font-size: 1.7rem;">¿Por qué confiar en CGS Del Ecuador?</h2>
+      <h2 class="seccion-encabezado">¿Por qué confiar en CGS Del Ecuador?</h2>
       <div class="valor-grid">
         <div class="valor-card">
-          <div class="valor-icono">🧪</div>
           <div class="valor-info">
             <h3>Formulación Especializada</h3>
             <p>Abono orgánico bioestimulante desarrollado para optimizar la absorción de nutrientes y la respuesta al estrés ambiental.</p>
           </div>
         </div>
         <div class="valor-card">
-          <div class="valor-icono">📋</div>
           <div class="valor-info">
             <h3>Análisis y Diagnóstico</h3>
             <p>Evaluación de requerimientos de suelo y cultivo para recomendar dosis y planes nutricionales exactos.</p>
           </div>
         </div>
         <div class="valor-card">
-          <div class="valor-icono">⚡</div>
           <div class="valor-info">
             <h3>Atención y Despacho Rápido</h3>
             <p>Respuesta inmediata por WhatsApp y envíos coordinados a cualquier provincia del Ecuador.</p>
@@ -250,8 +257,8 @@
   <!-- 3. VISTA PREVIA DE PRODUCTOS Y SERVICIOS -->
   <section class="productos-section" style="padding: 40px 0; background: var(--bg-light);">
     <div class="container">
-      <h2 style="text-align: center; color: var(--primary-dark); margin-bottom: 10px; font-size: 1.7rem;">Soluciones Destacadas</h2>
-      <p style="text-align: center; color: var(--text-muted); margin-bottom: 25px;">Conoce algunas de nuestras líneas principales de nutrición y asesoría</p>
+      <h2 class="seccion-encabezado" style="margin-bottom: 10px;">Soluciones Destacadas</h2>
+      <p class="seccion-bajada">Conoce algunas de nuestras líneas principales de nutrición y asesoría</p>
       
       <div class="productos-grid">
         <div class="producto-card">
@@ -349,8 +356,8 @@
         </div>
         <div class="footer-section">
           <p class="footer-heading">Atención al Cliente</p>
-          <p>📍 Balzar, Guayas, Ecuador</p>
-          <p>✉️ contacto@cgsdelecuador.com</p>
+          <p>Balzar, Guayas, Ecuador</p>
+          <p>contacto@cgsdelecuador.com</p>
         </div>
         <div class="footer-section">
           <p class="footer-heading">Horarios de Atención</p>
