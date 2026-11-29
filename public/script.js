@@ -336,6 +336,15 @@ function mostrarProductos(lista) {
   lista.forEach((producto) => fragmento.append(construirTarjeta(producto)));
   grid.textContent = '';
   grid.append(fragmento);
+  /* La primera foto es el LCP de esta página: se pide con prioridad alta. Las
+     demás entran al viewport recién al scrollear, así que se difieren. */
+  grid.querySelectorAll('img.producto-imagen').forEach((imagen, indice) => {
+    if (indice === 0) {
+      imagen.setAttribute('fetchpriority', 'high');
+    } else {
+      imagen.loading = 'lazy';
+    }
+  });
   anunciarResultados(lista.length);
 }
 

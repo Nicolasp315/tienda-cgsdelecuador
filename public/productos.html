@@ -45,13 +45,13 @@
   <meta name="twitter:image" content="https://cgsdelecuador.com/img/logo.jpg">
 
   <!-- Estilos -->
-  <link rel="stylesheet" href="styles.css?v=2.3">
-  <style>
-    /* Borde negro para mantener consistencia estética en el encabezado */
-    .header {
-      border-bottom: 2px solid rgba(0, 0, 0, 0.6);
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css?v=4.2">
+
+  <!-- LCP del catálogo: la primera tarjeta se construye desde productos.json, así
+       que su foto se descubre recién después del fetch y el navegador la pide
+       tarde. Precargarla arranca la descarga junto con el HTML. Es la foto de
+       SER-001, el primer elemento del JSON en el render inicial. -->
+  <link rel="preload" as="image" href="img/producto-visita-tecnica.webp" fetchpriority="high">
 
   <!-- Datos Estructurados (Schema.org para Google) -->
   <script type="application/ld+json">
@@ -88,7 +88,7 @@
           "@type": "Product",
           "name": "Bioscorplus",
           "description": "Abono orgánico bioestimulante de inicio que promueve la formación de raíces nuevas y mejora el enraizamiento post-trasplante.",
-          "image": "https://cgsdelecuador.com/img/producto-bioscorplus.jpg",
+          "image": "https://cgsdelecuador.com/img/producto-bioscorplus.webp",
           "brand": {
             "@type": "Brand",
             "name": "CGS Del Ecuador"
@@ -113,7 +113,7 @@
           "@type": "Product",
           "name": "Humicorplus",
           "description": "Acondicionador de suelo con ácidos húmicos y fúlvicos que descompacta el terreno y maximiza la disponibilidad de fertilizantes.",
-          "image": "https://cgsdelecuador.com/img/producto-humicorplus.jpg",
+          "image": "https://cgsdelecuador.com/img/producto-humicorplus.webp",
           "brand": {
             "@type": "Brand",
             "name": "CGS Del Ecuador"
@@ -138,7 +138,7 @@
           "@type": "Product",
           "name": "Algascorplus",
           "description": "Bioestimulante de extractos puros de algas marinas que supera el estrés hídrico y potencia la floración y el cuaje de frutos.",
-          "image": "https://cgsdelecuador.com/img/producto-algascorplus.jpg",
+          "image": "https://cgsdelecuador.com/img/producto-algascorplus.webp",
           "brand": {
             "@type": "Brand",
             "name": "CGS Del Ecuador"
@@ -163,7 +163,7 @@
           "@type": "Product",
           "name": "CalcioCorplus",
           "description": "Calcio nitratado líquido que aumenta el rendimiento, la firmeza del fruto y la vida postcosecha.",
-          "image": "https://cgsdelecuador.com/img/producto-calciocorplus.jpg",
+          "image": "https://cgsdelecuador.com/img/producto-calciocorplus.webp",
           "brand": {
             "@type": "Brand",
             "name": "CGS Del Ecuador"
@@ -188,7 +188,7 @@
           "@type": "Product",
           "name": "PotreroCorplus",
           "description": "Bioestimulante con relación NPK 1:3:1, aminoácidos y ácidos húmicos para el desarrollo vegetativo y la nutrición del suelo.",
-          "image": "https://cgsdelecuador.com/img/producto-poterocorplus.jpg",
+          "image": "https://cgsdelecuador.com/img/producto-poterocorplus.webp",
           "brand": {
             "@type": "Brand",
             "name": "CGS Del Ecuador"
@@ -213,7 +213,7 @@
           "@type": "Product",
           "name": "CalciBorCorPlus",
           "description": "Nutrición de calcio y boro para todo tipo de cultivos: disminuye el aborto de flores y aumenta el número de vainas.",
-          "image": "https://cgsdelecuador.com/img/producto-calciiborcorplus.jpg",
+          "image": "https://cgsdelecuador.com/img/producto-calciiborcorplus.webp",
           "brand": {
             "@type": "Brand",
             "name": "CGS Del Ecuador"
@@ -238,7 +238,7 @@
           "@type": "Product",
           "name": "FungiCorPlus",
           "description": "Bioestimulante 100% natural con extractos de Lamiaceae que estimula el crecimiento y la resistencia al estrés biótico y abiótico.",
-          "image": "https://cgsdelecuador.com/img/producto-fungicorplus.jpg",
+          "image": "https://cgsdelecuador.com/img/producto-fungicorplus.webp",
           "brand": {
             "@type": "Brand",
             "name": "CGS Del Ecuador"
@@ -274,7 +274,7 @@
           <img src="img/logo.jpg" alt="" class="logo">
           <div class="empresa-info">
             <div class="empresa-nombre">CGS DEL ECUADOR</div>
-            <p>🌱 Soluciones y Productos para el Campo 🌾</p>
+            <p>Soluciones y Productos para el Campo</p>
           </div>
         </div>
         <nav class="header-right" aria-label="Principal">
@@ -301,21 +301,18 @@
     <div class="container">
       <div class="valor-grid">
         <div class="valor-card">
-          <div class="valor-icono">🧪</div>
           <div class="valor-info">
             <h2>Formulaciones Agrícolas</h2>
             <p>Insumos y nutrientes diseñados para maximizar la absorción y el rendimiento de tus cultivos.</p>
           </div>
         </div>
         <div class="valor-card">
-          <div class="valor-icono">🌱</div>
           <div class="valor-info">
             <h2>Abono Orgánico Bioestimulante</h2>
             <p>Productos enfocados en enraizamiento, tallos fuertes, floración y mayor llenado de fruto.</p>
           </div>
         </div>
         <div class="valor-card">
-          <div class="valor-icono">🚚</div>
           <div class="valor-info">
             <h2>Envíos Nacionales</h2>
             <p>Atención directa en línea y despachos a todas las provincias de Ecuador.</p>
@@ -334,14 +331,14 @@
              devolvían 0 resultados siempre: un callejón sin salida en el filtro
              principal. AGENTS.md regla 7: no inventar taxonomías. -->
         <button type="button" class="btn-categoria active" data-categoria="Todas" aria-pressed="true">Todas</button>
-        <button type="button" class="btn-categoria" data-categoria="Cultivos" aria-pressed="false">🌱 Cultivos</button>
-        <button type="button" class="btn-categoria" data-categoria="Servicios" aria-pressed="false">⚙️ Servicios</button>
+        <button type="button" class="btn-categoria" data-categoria="Cultivos" aria-pressed="false">Cultivos</button>
+        <button type="button" class="btn-categoria" data-categoria="Servicios" aria-pressed="false">Servicios</button>
       </div>
 
       <div class="search-box">
         <label class="visually-hidden" for="searchInput">Buscar insumos, productos o ingredientes activos</label>
         <input type="search" id="searchInput" enterkeyhint="search" autocomplete="off"
-               placeholder="🔍 Buscar insumos, productos o ingredientes activos..."
+               placeholder="Buscar insumos, productos o ingredientes activos..."
                aria-describedby="resultadosCatalogo" oninput="aplicarFiltros()">
       </div>
     </div>
@@ -392,8 +389,8 @@
         </div>
         <div class="footer-section">
           <p class="footer-heading">Atención al Cliente</p>
-          <p>📍 Balzar, Guayas, Ecuador</p>
-          <p>✉️ contacto@cgsdelecuador.com</p>
+          <p>Balzar, Guayas, Ecuador</p>
+          <p>contacto@cgsdelecuador.com</p>
         </div>
         <div class="footer-section">
           <p class="footer-heading">Horarios de Atención</p>
