@@ -27,14 +27,6 @@ let referenciaPreviaModal = null;
 const enlaceWhatsapp = (texto) =>
   `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(texto)}`;
 
-/* 1. WhatsApp General ------------------------------------------------------
-   El mensaje genérico y sus 5 call sites están en cola para /impeccable clarify
-   (AGENTS.md, regla 3). No se tocan aquí. */
-function abrirWhatsappGeneral() {
-  const mensaje = '¡Hola! Quisiera más información sobre la asesoría técnica para mi cultivo.';
-  window.open(enlaceWhatsapp(mensaje), '_blank', 'noopener');
-}
-
 /* 2. Arranque -------------------------------------------------------------- */
 function iniciar() {
   if (document.getElementById('productosGrid')) {
@@ -134,6 +126,18 @@ function crearAccion(texto, clase, alPulsar) {
   return boton;
 }
 
+/* Los CTA de WhatsApp son enlaces reales: window.open lo bloquea el navegador
+   interno de WhatsApp y los bloqueadores de ventanas emergentes. */
+function crearEnlaceWhatsapp(texto, clase, mensaje) {
+  const enlace = document.createElement('a');
+  enlace.className = clase;
+  enlace.href = enlaceWhatsapp(mensaje);
+  enlace.target = '_blank';
+  enlace.rel = 'noopener noreferrer';
+  enlace.textContent = texto;
+  return enlace;
+}
+
 function mostrarEstadoCatalogo(grid, tipo, error) {
   const termino = (document.getElementById('searchInput')?.value || '').trim();
   const caja = crearCajaEstado(tipo === 'error' ? 'catalogo-estado--error' : 'catalogo-estado--vacio');
@@ -157,12 +161,10 @@ function mostrarEstadoCatalogo(grid, tipo, error) {
 
     acciones.append(
       crearAccion('Reintentar', 'btn-agregar', () => cargarProductos()),
-      crearAccion('Escribir por WhatsApp', 'btn-categoria', () =>
-        window.open(
-          enlaceWhatsapp('¡Hola! Quisiera más información sobre la asesoría técnica para mi cultivo.'),
-          '_blank',
-          'noopener'
-        )
+      crearEnlaceWhatsapp(
+        'Escribir por WhatsApp',
+        'btn-categoria',
+        '¡Hola! Quiero consultar por WhatsApp sobre la asesoría técnica para mi cultivo. Cultivo: ______. Superficie o etapa: ______.'
       )
     );
   } else {
@@ -185,12 +187,10 @@ function mostrarEstadoCatalogo(grid, tipo, error) {
     }
 
     acciones.append(
-      crearAccion('Consultar por WhatsApp', 'btn-agregar', () =>
-        window.open(
-          enlaceWhatsapp('¡Hola! Quisiera más información sobre la asesoría técnica para mi cultivo.'),
-          '_blank',
-          'noopener'
-        )
+      crearEnlaceWhatsapp(
+        'Consultar por WhatsApp',
+        'btn-agregar',
+        '¡Hola! Quiero consultar por WhatsApp sobre la asesoría técnica para mi cultivo. Cultivo: ______. Superficie o etapa: ______.'
       )
     );
   }
