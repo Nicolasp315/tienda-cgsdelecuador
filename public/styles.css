@@ -1675,3 +1675,101 @@ body {
     break-inside: avoid;
   }
 }
+
+/* ==================== PÁGINA DE PRODUCTO ==================== */
+.ficha-ruta {
+  margin: 0 0 10px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ficha-ruta a {
+  text-decoration: none;
+}
+.producto-detalle {
+  padding: 28px 0 56px;
+}
+.producto-detalle__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+.producto-detalle__media {
+  margin: 0;
+  background: #fff;
+  border: 1px solid rgba(26, 28, 25, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.producto-detalle__imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #f7f8f6;
+}
+.producto-detalle__info {
+  min-width: 0;
+}
+.producto-precio--detalle {
+  margin: 8px 0 18px;
+  font-size: 22px;
+}
+.producto-detalle__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+.producto-detalle__acciones .btn-agregar,
+.producto-detalle__acciones .btn-cotizar-general {
+  flex: 1 1 220px;
+}
+.ficha-nota {
+  margin-top: 18px;
+  color: #4a4f47;
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+@media (max-width: 900px) {
+  .producto-detalle__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+.producto-imagen-link {
+  display: block;
+  line-height: 0;
+}
+.producto-imagen-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.ficha-cta--secundario {
+  background: transparent;
+  color: #1a5c3a;
+  border: 1px solid rgba(26, 92, 58, 0.35);
+  box-shadow: none;
+}
+.ficha-cta--secundario:hover {
+  background: rgba(26, 92, 58, 0.06);
+  color: #143f2a;
+}
+.producto-detalle__acciones .ficha-cta {
+  flex: 1 1 220px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+
+.pp-button-wrap { margin-top: 16px; }
+.ficha-cta--pago { background: #1f5f3b; }
+.ficha-cta--pago:disabled { opacity: .7; cursor: wait; }
+.ficha-nota--pago { margin-top: 8px; }

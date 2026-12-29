@@ -27,6 +27,21 @@ let referenciaPreviaModal = null;
 const enlaceWhatsapp = (texto) =>
   `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(texto)}`;
 
+function slugProducto(nombre) {
+  return String(nombre || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function urlProducto(producto) {
+  const nombre = producto && producto.nombre;
+  if (!nombre || producto.categoria === 'Servicios') return '';
+  return `producto/${slugProducto(nombre)}.html`;
+}
+
 /* 2. Arranque -------------------------------------------------------------- */
 function iniciar() {
   if (document.getElementById('productosGrid')) {
@@ -88,7 +103,7 @@ async function cargarProductos() {
     const reloj = setTimeout(() => control.abort(), MS_CARGA_MAXIMA);
     let respuesta;
     try {
-      respuesta = await fetch('./productos.json', { signal: control.signal });
+      respuesta = await fetch('/productos.json', { signal: control.signal });
     } finally {
       clearTimeout(reloj);
     }
@@ -294,21 +309,30 @@ function construirTarjeta(producto) {
   const pie = document.createElement('div');
   pie.className = 'producto-footer producto-footer--detalle';
 
-  const boton = document.createElement('button');
-  boton.type = 'button';
-  boton.className = 'btn-agregar btn-agregar--ancho';
-  boton.textContent = 'Más información';
-  /* WCAG 2.5.3 (Label in Name): el nombre accesible debe CONTENER el texto
-     visible. Con el texto solo, una lectora de pantalla anuncia "Más
-     información, botón" nueve veces seguidas y no hay forma de saber cuál es
-     cuál. El prefijo conserva el texto visible, el sufijo desambigua. */
-  boton.setAttribute(
-    'aria-label',
-    `Más información sobre ${producto.nombre || 'este producto'}`
-  );
-  boton.dataset.detalle = claveDe(producto);
-
-  pie.append(boton);
+  const url = urlProducto(producto);
+  if (url) {
+    const enlace = document.createElement('a');
+    enlace.className = 'btn-agregar btn-agregar--ancho';
+    enlace.href = url;
+    enlace.textContent = 'Ver ficha';
+    enlace.setAttribute('aria-label', `Ver ficha de ${producto.nombre || 'este producto'}`);
+    enlace.style.textDecoration = 'none';
+    enlace.style.textAlign = 'center';
+    pie.append(enlace);
+  } else {
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'btn-agregar btn-agregar--ancho';
+    boton.textContent = 'M?s informaci?n';
+    /* WCAG 2.5.3 (Label in Name): el nombre accesible debe CONTENER el texto
+       visible. El prefijo conserva el texto visible, el sufijo desambigua. */
+    boton.setAttribute(
+      'aria-label',
+      `M?s informaci?n sobre ${producto.nombre || 'este producto'}`
+    );
+    boton.dataset.detalle = claveDe(producto);
+    pie.append(boton);
+  }
 
   info.append(categoria, nombre, descripcion);
   /* El precio va entre la descripción y el botón. La descripción tiene
@@ -318,7 +342,18 @@ function construirTarjeta(producto) {
   if (precio) info.append(precio);
   info.append(pie);
 
-  tarjeta.append(crearImagenProducto(producto, 'producto-imagen'), info);
+  const imagen = crearImagenProducto(producto, 'producto-imagen');
+  const urlImg = urlProducto(producto);
+  if (urlImg) {
+    const linkImg = document.createElement('a');
+    linkImg.href = urlImg;
+    linkImg.className = 'producto-imagen-link';
+    linkImg.setAttribute('aria-label', `Ver ficha de ${producto.nombre || 'este producto'}`);
+    linkImg.append(imagen);
+    tarjeta.append(linkImg, info);
+  } else {
+    tarjeta.append(imagen, info);
+  }
   return tarjeta;
 }
 
