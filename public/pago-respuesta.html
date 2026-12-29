@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="img/logo.jpg">
+  <title>Resultado del pago | CGS Del Ecuador</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="styles.css?v=4.2">
+  <link rel="stylesheet" href="https://cdn.payphonetodoesposible.com/box/v1_1/payphone-payment-box.css">
+  <style>
+    .pago-estado { max-width: 720px; margin: 32px auto; padding: 28px; border-radius: 16px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+    .pago-estado h1 { margin: 0 0 10px; font-size: 1.8rem; }
+    .pago-badge { display: inline-block; padding: 6px 12px; border-radius: 999px; font-weight: 700; margin-bottom: 12px; }
+    .pago-badge.ok { background: #e8f7ee; color: #1f7a43; }
+    .pago-badge.err { background: #fdecec; color: #b42318; }
+    .pago-badge.pend { background: #fff7e6; color: #9a6700; }
+    .pago-dato { margin: 6px 0; color: #333; }
+    .pago-acciones { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo-section">
+          <img src="img/logo.jpg" alt="" class="logo">
+          <div class="empresa-info">
+            <div class="empresa-nombre">CGS DEL ECUADOR</div>
+            <p>Soluciones y Productos para el Campo</p>
+          </div>
+        </div>
+        <nav class="header-right" aria-label="Principal">
+          <a href="index.html" class="nav-link-header">Inicio</a>
+          <a href="productos.html" class="nav-link-header">Productos</a>
+          <a href="servicios.html" class="nav-link-header">Servicios</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="seccion-titulo">
+      <div class="container">
+        <h1 class="seccion-titulo__titulo">Resultado del pago</h1>
+        <p class="seccion-titulo__bajada">Estamos confirmando tu transacción con PayPhone.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="pago-estado" id="pago-estado" aria-live="polite">
+          <span class="pago-badge pend" id="pago-badge">Confirmando...</span>
+          <h1 id="pago-titulo">Confirmando tu pago</h1>
+          <p id="pago-mensaje" class="pago-dato">Espera un momento mientras verificamos la transacción.</p>
+          <div id="pago-detalle"></div>
+          <div class="pago-acciones">
+            <a class="btn-cotizar-general ficha-cta" href="productos.html">Volver al catálogo</a>
+            <a class="btn-cotizar-general ficha-cta ficha-cta--secundario" id="btn-whatsapp" href="https://wa.me/593963518696?text=Hola%2C%20necesito%20ayuda%20con%20mi%20pago%20en%20la%20web." target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <p class="footer-heading">CATÁLOGO AGRÍCOLA</p>
+          <p>Atención directa a productores y distribuidores del campo</p>
+        </div>
+        <div class="footer-section">
+          <p class="footer-heading">CONTACTO</p>
+          <p>💬 <a href="https://wa.me/593963518696" target="_blank" rel="noopener noreferrer">+593 96 351 8696</a></p>
+          <p>✉️ <a href="mailto:ventas@cgsdelecuador.com">ventas@cgsdelecuador.com</a></p>
+        </div>
+        <div class="footer-section">
+          <p class="footer-heading">NAVEGACIÓN</p>
+          <p><a href="index.html">Inicio</a></p>
+          <p><a href="productos.html">Productos</a></p>
+          <p><a href="servicios.html">Servicios</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CGS Del Ecuador. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const clientTxId = params.get('clientTransactionId');
+      const badge = document.getElementById('pago-badge');
+      const titulo = document.getElementById('pago-titulo');
+      const mensaje = document.getElementById('pago-mensaje');
+      const detalle = document.getElementById('pago-detalle');
+      const btnWa = document.getElementById('btn-whatsapp');
+
+      function mostrar(tipo, t, m, info) {
+        badge.className = 'pago-badge ' + (tipo === 'ok' ? 'ok' : tipo === 'err' ? 'err' : 'pend');
+        badge.textContent = tipo === 'ok' ? 'Pago aprobado' : tipo === 'err' ? 'Pago no aprobado' : 'Pendiente';
+        titulo.textContent = t;
+        mensaje.textContent = m;
+        if (info) {
+          detalle.innerHTML = info;
+        }
+      }
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+        });
+      }
+
+      if (!id || !clientTxId) {
+        mostrar('err', 'No encontramos la transacción', 'Falta la información de la transacción en el enlace. Si acabas de pagar, escríbenos por WhatsApp y te ayudamos a verificarlo.');
+        return;
+      }
+
+      fetch('/api/confirmar-pago', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: Number(id), clientTxId: clientTxId })
+      })
+      .then(function (r) { return r.json().then(function (d) { return { okHttp: r.ok, d: d }; }); })
+      .then(function (res) {
+        const d = res.d || {};
+        const tx = d.data || {};
+        const aprobado = d.aprobado === true || tx.statusCode === 3;
+        const ref = tx.reference || tx.optionalParameter3 || 'tu pedido';
+        const monto = typeof tx.amount === 'number' ? (tx.amount / 100).toFixed(2) : null;
+        const auth = tx.authorizationCode || '';
+        const txId = tx.transactionId || id;
+
+        const info = '<p class="pago-dato"><strong>Referencia:</strong> ' + esc(ref) + '</p>'
+          + (monto ? '<p class="pago-dato"><strong>Monto:</strong> $' + esc(monto) + ' USD</p>' : '')
+          + '<p class="pago-dato"><strong>N° transacción:</strong> ' + esc(txId) + '</p>'
+          + (auth ? '<p class="pago-dato"><strong>Autorización:</strong> ' + esc(auth) + '</p>' : '');
+
+        const waMsg = encodeURIComponent('Hola, hice un pago en la web. Referencia: ' + ref + '. Transacción: ' + txId + (monto ? '. Monto: $' + monto : '') + '.');
+        btnWa.href = 'https://wa.me/593963518696?text=' + waMsg;
+
+        if (aprobado) {
+          mostrar('ok', 'Pago aprobado', 'Tu pago fue confirmado correctamente. Escríbenos por WhatsApp para coordinar la entrega.', info);
+        } else {
+          const motivo = tx.message || tx.transactionStatus || 'La transacción no fue aprobada.';
+          mostrar('err', 'Pago no aprobado', 'No se pudo completar el cobro. ' + motivo, info);
+        }
+      })
+      .catch(function () {
+        mostrar('err', 'No pudimos confirmar el pago', 'Hubo un problema al verificar la transacción. Escríbenos por WhatsApp con tu comprobante y te ayudamos.');
+      });
+    })();
+  </script>
+</body>
+</html>

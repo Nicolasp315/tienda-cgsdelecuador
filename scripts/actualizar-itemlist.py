@@ -84,8 +84,15 @@ def precio_valido(valor: object) -> float | None:
     return numero
 
 
-def oferta(precio: float) -> dict:
-    return {
+def slug_producto(nombre: object) -> str:
+    t = unicodedata.normalize('NFD', str(nombre or ''))
+    t = ''.join(c for c in t if unicodedata.category(c) != 'Mn').lower()
+    t = re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+    return t
+
+
+def oferta(precio: float, nombre: object = '') -> dict:
+    o = {
         "@type": "Offer",
         "price": f"{precio:.2f}",
         "priceCurrency": MONEDA,
@@ -95,6 +102,10 @@ def oferta(precio: float) -> dict:
             "name": NOMBRE_ORGANIZACION,
         },
     }
+    slug = slug_producto(nombre)
+    if slug:
+        o["url"] = f"https://cgsdelecuador.com/producto/{slug}.html"
+    return o
 
 
 def sin_offers(itemlist: dict) -> dict:
@@ -198,7 +209,7 @@ def main() -> int:
             item.pop("offers", None)
         else:
             con_precio += 1
-            item["offers"] = oferta(precio)
+            item["offers"] = oferta(precio, producto.get('nombre', ''))
 
     # Los servicios viven en productos.json pero no en el ItemList: un Service
     # no es un Product y el ItemList es de productos. No es un olvido.
