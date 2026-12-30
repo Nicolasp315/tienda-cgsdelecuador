@@ -1,5 +1,5 @@
 ﻿// api/crear-pago.js
-// Prepara la transacción en PayPhone (Cajita de Pagos v3) para el carrito.
+// Prepara la transacción en PayPhone (Botón de Pago por redirección) para el carrito.
 // El monto SIEMPRE se calcula en el servidor desde public/productos.json:
 // el navegador solo envía ids y cantidades, nunca precios.
 // Variables de entorno requeridas en Vercel: PAYPHONE_TOKEN y STORE_ID (o PAYPHONE_STORE_ID).
@@ -112,6 +112,10 @@ module.exports = async function handler(req, res) {
       reference: descripcion || 'Pedido CGS Del Ecuador',
       clientTransactionId,
       storeId,
+      responseUrl: 'https://www.cgsdelecuador.com/pago-respuesta.html',
+      cancellationUrl: 'https://www.cgsdelecuador.com/carrito.html',
+      lang: 'es',
+      timeZone: -5,
       order: {
         lineItems: lineas.map(l => ({
           productName: l.producto.nombre,
@@ -133,12 +137,11 @@ module.exports = async function handler(req, res) {
     }
     if (optionalParameter) payload.optionalParameter = optionalParameter;
 
-    const phRes = await fetch('https://paymentbox.payphonetodoesposible.com/api/v2/payment-button-box/payment-intents', {
+    const phRes = await fetch('https://pay.payphonetodoesposible.com/api/button/Prepare', {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${token}`,
         'Content-Type': 'application/json',
-        'Idempotency-Key': clientTransactionId,
       },
       body: JSON.stringify(payload),
     });
@@ -153,10 +156,15 @@ module.exports = async function handler(req, res) {
       });
     }
 
+    if (!data.payWithCard || !data.paymentId) {
+      return res.status(502).json({ error: 'PayPhone no devolvió el enlace de pago', detalle: data });
+    }
+
     return res.status(200).json({
       ok: true,
-      clientSecret: data.clientSecret,
       paymentId: data.paymentId,
+      payWithCard: data.payWithCard,
+      payWithPayPhone: data.payWithPayPhone,
       clientTransactionId,
       total: totalCents / 100,
       items: lineas.map(l => ({ id: l.producto.id, nombre: l.producto.nombre, cantidad: l.cantidad, precio: l.producto.precio })),

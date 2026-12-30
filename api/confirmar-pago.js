@@ -25,8 +25,8 @@ module.exports = async function handler(req, res) {
     const clientTxId = String(body.clientTxId || '').trim();
     if (!id || !clientTxId) return res.status(400).json({ error: 'Faltan parámetros id o clientTxId' });
 
-    // Endpoint de confirmación (Cajita de Pagos)
-    const phRes = await fetch('https://paymentbox.payphonetodoesposible.com/api/confirm', {
+    // Endpoint de confirmación (Botón de Pago)
+    const phRes = await fetch('https://pay.payphonetodoesposible.com/api/button/V2/Confirm', {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${token}`,
@@ -41,7 +41,8 @@ module.exports = async function handler(req, res) {
     }
 
     // statusCode 3 = Approved según docs de PayPhone
-    const aprobado = data.statusCode === 3 || data.transactionStatus === 'Approved';
+    const tx = data.data || data;
+    const aprobado = tx.statusCode === 3 || tx.transactionStatus === 'Approved';
     return res.status(200).json({ ok: true, aprobado, data });
   } catch (err) {
     return res.status(500).json({ error: 'Error interno', detalle: String(err && err.message || err) });
