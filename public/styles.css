@@ -830,6 +830,22 @@ body {
   border-color: var(--placa-honda);
 }
 
+@media (max-width: 768px) {
+  .whatsapp-float {
+    width: 52px;
+    height: 52px;
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .carrito-float {
+    width: 52px;
+    height: 52px;
+    bottom: 84px;
+    right: 20px;
+  }
+}
+
 /* PROPUESTA DE VALOR / ZAMORANOS */
 .propuesta-valor {
   background-color: var(--white);
@@ -1617,6 +1633,7 @@ body {
   .header,
   .footer,
   .whatsapp-float,
+  .carrito-float,
   .dots-indicator,
   .modal-overlay,
   .filters-section,
@@ -1776,8 +1793,46 @@ body {
 
 
 /* Carrito de compra */
-.carrito-enlace { display: inline-flex; align-items: center; gap: 6px; }
-.carrito-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #1f5f3b; color: #fff; font-size: .75rem; font-weight: 700; }
+.carrito-float {
+  position: fixed;
+  width: 58px;
+  height: 58px;
+  bottom: 94px;
+  right: 24px;
+  background-color: var(--placa-honda);
+  color: #fff;
+  border: 1px solid var(--grabado-claro);
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.carrito-float:hover {
+  transform: scale(1.08);
+  background-color: var(--grabado);
+  color: #fff;
+}
+
+.carrito-float:focus-visible,
+.whatsapp-float:focus-visible {
+  outline: 2px solid var(--beige-campo);
+  outline-offset: 3px;
+}
+
+.carrito-float__badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+}
+
+.carrito-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #c0392b; color: #fff; font-size: .75rem; font-weight: 700; line-height: 1; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .carrito-badge[hidden] { display: none; }
 .carrito-seccion { padding: 32px 0 56px; }
 .carrito-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 28px; align-items: start; }
