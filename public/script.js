@@ -309,6 +309,18 @@ function construirTarjeta(producto) {
   const pie = document.createElement('div');
   pie.className = 'producto-footer producto-footer--detalle';
 
+  /* Productos con precio se pueden agregar al carrito desde el catálogo. */
+  if (typeof producto.precio === 'number' && producto.precio > 0 && producto.id) {
+    pie.classList.add('producto-footer--carrito');
+    const agregar = document.createElement('button');
+    agregar.type = 'button';
+    agregar.className = 'btn-agregar-carrito';
+    agregar.textContent = 'Agregar al carrito';
+    agregar.setAttribute('data-agregar-carrito', String(producto.id));
+    agregar.setAttribute('data-producto-nombre', producto.nombre || 'Producto');
+    pie.append(agregar);
+  }
+
   const url = urlProducto(producto);
   if (url) {
     const enlace = document.createElement('a');
@@ -323,12 +335,12 @@ function construirTarjeta(producto) {
     const boton = document.createElement('button');
     boton.type = 'button';
     boton.className = 'btn-agregar btn-agregar--ancho';
-    boton.textContent = 'M?s informaci?n';
+    boton.textContent = 'Más información';
     /* WCAG 2.5.3 (Label in Name): el nombre accesible debe CONTENER el texto
        visible. El prefijo conserva el texto visible, el sufijo desambigua. */
     boton.setAttribute(
       'aria-label',
-      `M?s informaci?n sobre ${producto.nombre || 'este producto'}`
+      `Más información sobre ${producto.nombre || 'este producto'}`
     );
     boton.dataset.detalle = claveDe(producto);
     pie.append(boton);

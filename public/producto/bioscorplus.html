@@ -28,7 +28,7 @@
   <meta name="twitter:title" content="Bioscorplus | CGS Del Ecuador">
   <meta name="twitter:description" content="Fórmula especial de Inicio">
   <meta name="twitter:image" content="https://cgsdelecuador.com/img/producto-bioscorplus.webp">
-  <link rel="stylesheet" href="../styles.css?v=4.2">
+  <link rel="stylesheet" href="../styles.css?v=4.3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,8 +55,6 @@
           }
   }
   </script>
-  <link rel="stylesheet" href="https://cdn.payphonetodoesposible.com/box/v3.0/payphone-payment-box.css">
-  <script type="module" src="https://cdn.payphonetodoesposible.com/box/v3.0/payphone-payment-box.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -104,10 +102,8 @@
               <p class="ficha-dato ficha-dato--secundario"><strong>Modo de uso / Aplicaci?n:</strong> Aplicación drench o fertirriego durante la etapa de establecimiento y brotación inicial.</p>
             </div>
             <div class="producto-detalle__acciones">
-                            <button type="button" class="btn-cotizar-general ficha-cta ficha-cta--pago" id="btn-pagar-payphone" data-producto-id="BIO-001" data-producto-nombre="Bioscorplus" data-producto-precio="255">Pagar con tarjeta ($255.00)</button>
-              <p class="ficha-nota ficha-nota--pago">Pago seguro con tarjeta (PayPhone). El env&iacute;o se coordina por WhatsApp.</p>
-              <p class="ficha-nota" id="pago-estado-msg" aria-live="polite"></p>
-              <div id="pp-button" class="pp-button-wrap"></div>
+                            <button type="button" class="btn-cotizar-general ficha-cta ficha-cta--pago" data-agregar-carrito="BIO-001" data-producto-nombre="Bioscorplus">Agregar al carrito</button>
+              <a class="btn-cotizar-general ficha-cta ficha-cta--secundario" href="/carrito.html" style="text-decoration:none;text-align:center;">Ver carrito y pagar</a>
 <a class="btn-cotizar-general ficha-cta" href="https://wa.me/593963518696?text=%3FHola%21%20Quisiera%20consultar%20precio%20y%20disponibilidad%20de%20Bioscorplus%20%2820%20L%29.%20Mi%20cultivo%20es%3A%20______.%20Superficie%2Fetapa%3A%20______." target="_blank" rel="noopener noreferrer">Consultar o cotizar por WhatsApp</a>
               <a class="btn-cotizar-general ficha-cta ficha-cta--secundario" href="../productos.html">Ver todos los productos</a>
             </div>
@@ -148,66 +144,7 @@
     </svg>
   </a>
 
-  <script>
-    (function () {
-      var btn = document.getElementById('btn-pagar-payphone');
-      var msg = document.getElementById('pago-estado-msg');
-      var box = document.getElementById('pp-button');
-      if (!btn) return;
 
-      function setMsg(t) { if (msg) msg.textContent = t; }
-
-      btn.addEventListener('click', async function () {
-        var productoId = btn.getAttribute('data-producto-id');
-        btn.disabled = true;
-        setMsg('Preparando el pago seguro...');
-        box.innerHTML = '';
-        try {
-          var res = await fetch('/api/crear-pago', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ productoId: productoId })
-          });
-          var data = await res.json();
-          if (!res.ok || !data.clientSecret) {
-            throw new Error((data && (data.error || (data.detalle && data.detalle.message))) || 'No se pudo iniciar el pago.');
-          }
-          setMsg('Completa el pago en la cajita segura de PayPhone:');
-
-          var renderBox = function () {
-            new PPaymentButtonBox({
-              clientSecret: data.clientSecret,
-              lang: 'es',
-              defaultMethod: 'card'
-            }).render('pp-button');
-          };
-
-          if (window.PPaymentButtonBox) {
-            renderBox();
-          } else {
-            var tries = 0;
-            var t = setInterval(function () {
-              tries++;
-              if (window.PPaymentButtonBox) {
-                clearInterval(t);
-                try { renderBox(); } catch (e) {
-                  setMsg('No se pudo mostrar la cajita de pago. ' + (e && e.message ? e.message : ''));
-                  btn.disabled = false;
-                }
-              } else if (tries > 40) {
-                clearInterval(t);
-                setMsg('No se pudo cargar la cajita de pago. Recarga la p?gina o coordina por WhatsApp.');
-                btn.disabled = false;
-              }
-            }, 250);
-          }
-        } catch (e) {
-          console.error(e);
-          setMsg('No se pudo iniciar el pago. ' + (e && e.message ? e.message : '') + ' Tambi?n puedes coordinar por WhatsApp.');
-          btn.disabled = false;
-        }
-      });
-    })();
-  </script>
+  <script src="/carrito.js?v=1.1" defer></script>
 </body>
 </html>
