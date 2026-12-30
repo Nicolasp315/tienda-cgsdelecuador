@@ -292,18 +292,11 @@ async function iniciarPagoCarrito() {
       body: JSON.stringify({ items, cliente: leerCliente() })
     });
     const data = await leerRespuestaSegura(respuesta);
-    if (!respuesta.ok || !data.clientSecret) {
+    if (!respuesta.ok || !data.payWithCard) {
       throw new Error(data.error || (data.detalle && data.detalle.message) || 'No se pudo iniciar el pago.');
     }
-    msg.textContent = 'Completa tu pago en la cajita segura de PayPhone:';
-    if (!window.PPaymentButtonBox) {
-      throw new Error('No se pudo cargar la cajita de PayPhone. Recarga la página.');
-    }
-    new window.PPaymentButtonBox({
-      clientSecret: data.clientSecret,
-      lang: 'es',
-      defaultMethod: 'card'
-    }).render('carritoPago');
+    msg.textContent = 'Abriendo el formulario seguro de PayPhone...';
+    window.location.assign(data.payWithCard);
   } catch (error) {
     console.error('Error iniciando pago:', error);
     msg.textContent = 'No se pudo iniciar el pago. ' + (error && error.message ? error.message : '') +

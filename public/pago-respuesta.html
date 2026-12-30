@@ -129,7 +129,7 @@
       .then(function (r) { return r.json().then(function (d) { return { okHttp: r.ok, d: d }; }); })
       .then(function (res) {
         const d = res.d || {};
-        const tx = d.data || {};
+        const tx = d.data || d;
         const aprobado = d.aprobado === true || tx.statusCode === 3;
         const ref = tx.reference || tx.optionalParameter3 || 'tu pedido';
         const monto = typeof tx.amount === 'number' ? (tx.amount / 100).toFixed(2) : null;
@@ -157,6 +157,6 @@
       });
     })();
   </script>
-  <script src="/carrito.js?v=1.1" defer></script>
+  <script src="/carrito.js?v=1.2" defer></script>
 </body>
 </html>
