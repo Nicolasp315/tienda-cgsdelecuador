@@ -78,7 +78,15 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
+    let body = req.body;
+    if (typeof body === 'string') {
+      try {
+        body = JSON.parse(body);
+      } catch (e) {
+        return res.status(400).json({ error: 'JSON inválido en la solicitud', recibido: body.slice(0, 120) });
+      }
+    }
+    if (!body || typeof body !== 'object') body = {};
     const productos = leerProductos();
     const { lineas, totalCents } = normalizarItems(body, productos);
 
@@ -137,8 +145,10 @@ module.exports = async function handler(req, res) {
 
     const data = await phRes.json().catch(() => ({}));
     if (!phRes.ok) {
+      const motivo = (data && (data.message || data.error || data.errorDescription)) ||
+        'PayPhone rechazó la solicitud' + (data && data.errorCode ? ` (código ${data.errorCode})` : '');
       return res.status(phRes.status).json({
-        error: 'PayPhone rechazó la solicitud',
+        error: motivo,
         detalle: data,
       });
     }
