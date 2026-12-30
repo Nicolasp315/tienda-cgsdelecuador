@@ -1,6 +1,8 @@
 ﻿// api/crear-pago.js
-// Prepara la transacción en PayPhone (Cajita de Pagos v3) y devuelve clientSecret.
-// Variables de entorno requeridas en Vercel: PAYPHONE_TOKEN, PAYPHONE_STORE_ID
+// Prepara la transacción en PayPhone (Cajita de Pagos v3) para el carrito.
+// El monto SIEMPRE se calcula en el servidor desde public/productos.json:
+// el navegador solo envía ids y cantidades, nunca precios.
+// Variables de entorno requeridas en Vercel: PAYPHONE_TOKEN y STORE_ID (o PAYPHONE_STORE_ID).
 
 const fs = require('fs');
 const path = require('path');
@@ -12,7 +14,9 @@ function leerProductos() {
     path.join(__dirname, 'productos.json'),
   ];
   for (const p of candidatos) {
-    try { if (fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) {}
+    try {
+      if (fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, 'utf8'));
+    } catch (e) {}
   }
   throw new Error('No se pudo leer productos.json');
 }
@@ -26,6 +30,41 @@ function cors(req, res) {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 }
 
+function normalizarItems(body, productos) {
+  const porId = new Map(productos.map(p => [String(p.id), p]));
+  const entradas = Array.isArray(body.items) && body.items.length > 0
+    ? body.items
+    : (body.productoId ? [{ id: body.productoId, cantidad: 1 }] : []);
+
+  if (entradas.length === 0) throw Object.assign(new Error('El carrito está vacío'), { status: 400 });
+  if (entradas.length > 30) throw Object.assign(new Error('Máximo 30 líneas por pedido'), { status: 400 });
+
+  const lineas = [];
+  for (const entrada of entradas) {
+    const id = String((entrada && entrada.id) || '').trim();
+    const cantidad = Number((entrada && entrada.cantidad) !== undefined ? entrada.cantidad : 1);
+    if (!id) throw Object.assign(new Error('Falta el id de un producto'), { status: 400 });
+    if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 99) {
+      throw Object.assign(new Error('Cantidad inválida para ' + id), { status: 400 });
+    }
+    const producto = porId.get(id);
+    if (!producto) throw Object.assign(new Error('Producto no encontrado: ' + id), { status: 404 });
+    if (typeof producto.precio !== 'number' || producto.precio <= 0) {
+      throw Object.assign(new Error('Este producto no tiene pago en línea: ' + producto.nombre), { status: 400 });
+    }
+    const unitCents = Math.round(producto.precio * 100);
+    const ya = lineas.find(l => l.producto.id === id);
+    if (ya) {
+      ya.cantidad += cantidad;
+    } else {
+      lineas.push({ producto, cantidad, unitCents });
+    }
+  }
+
+  const totalCents = lineas.reduce((sum, l) => sum + l.unitCents * l.cantidad, 0);
+  return { lineas, totalCents };
+}
+
 module.exports = async function handler(req, res) {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -33,53 +72,75 @@ module.exports = async function handler(req, res) {
 
   const token = process.env.PAYPHONE_TOKEN;
   const storeId = process.env.PAYPHONE_STORE_ID || process.env.STORE_ID;
-  if (!token || !storeId) {
-    return res.status(500).json({ error: 'Pago no configurado. Falta PAYPHONE_TOKEN o PAYPHONE_STORE_ID/STORE_ID en el servidor.' });
+  const faltan = [!token && 'PAYPHONE_TOKEN', !storeId && 'PAYPHONE_STORE_ID o STORE_ID'].filter(Boolean);
+  if (faltan.length) {
+    return res.status(500).json({ error: 'Pago no configurado. Faltan en Vercel: ' + faltan.join(', ') });
   }
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-    const productoId = String(body.productoId || '').trim();
-    if (!productoId) return res.status(400).json({ error: 'Falta productoId' });
-
     const productos = leerProductos();
-    const producto = productos.find(p => p.id === productoId);
-    if (!producto) return res.status(404).json({ error: 'Producto no encontrado' });
-    if (typeof producto.precio !== 'number' || producto.precio <= 0) {
-      return res.status(400).json({ error: 'Este producto no tiene pago en línea disponible' });
-    }
+    const { lineas, totalCents } = normalizarItems(body, productos);
 
-    // PayPhone espera montos en centavos (entero). $405.00 => 40500
-    const montoCentavos = Math.round(producto.precio * 100);
-    const clientTransactionId = `CGS-${producto.id}-${Date.now()}`.slice(0, 50);
+    const sufijo = Math.random().toString(36).slice(2, 8);
+    const clientTransactionId = `CGS-${Date.now()}-${sufijo}`.slice(0, 50);
+    const descripcion = lineas.map(l => `${l.cantidad}x ${l.producto.nombre}`).join(', ').slice(0, 180);
+
+    const cliente = body.cliente && typeof body.cliente === 'object' ? body.cliente : {};
+    const optionalParameter = [
+      cliente.provincia ? `Provincia: ${cliente.provincia}` : '',
+      cliente.direccion ? `Dirección: ${cliente.direccion}` : '',
+      cliente.notas ? `Notas: ${cliente.notas}` : '',
+    ].filter(Boolean).join(' | ').slice(0, 250);
 
     const payload = {
-      amount: montoCentavos,
-      amountWithoutTax: montoCentavos,
+      amount: totalCents,
+      amountWithoutTax: totalCents,
       amountWithTax: 0,
       tax: 0,
       service: 0,
       tip: 0,
       currency: 'USD',
-      reference: `${producto.nombre} (${producto.presentacion || '20 L'}) - CGS Del Ecuador`,
+      reference: descripcion || 'Pedido CGS Del Ecuador',
       clientTransactionId,
       storeId,
-      additionalData: producto.nombre,
+      order: {
+        lineItems: lineas.map(l => ({
+          productName: l.producto.nombre,
+          unitPrice: l.unitCents,
+          quantity: l.cantidad,
+          totalAmount: l.unitCents * l.cantidad,
+          taxAmount: 0,
+          productSKU: String(l.producto.id),
+        })),
+      },
     };
 
-    // Endpoint Cajita de Pagos v3 (preparación)
+    if (cliente.nombre || cliente.telefono) {
+      payload.order.billTo = {
+        firstName: String(cliente.nombre || '').slice(0, 60),
+        phoneNumber: String(cliente.telefono || '').slice(0, 30),
+        country: 'EC',
+      };
+    }
+    if (optionalParameter) payload.optionalParameter = optionalParameter;
+
     const phRes = await fetch('https://paymentbox.payphonetodoesposible.com/api/v2/payment-button-box/payment-intents', {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'Idempotency-Key': clientTransactionId,
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
     });
 
     const data = await phRes.json().catch(() => ({}));
     if (!phRes.ok) {
-      return res.status(phRes.status).json({ error: 'PayPhone rechazó la solicitud', detalle: data });
+      return res.status(phRes.status).json({
+        error: 'PayPhone rechazó la solicitud',
+        detalle: data,
+      });
     }
 
     return res.status(200).json({
@@ -87,9 +148,11 @@ module.exports = async function handler(req, res) {
       clientSecret: data.clientSecret,
       paymentId: data.paymentId,
       clientTransactionId,
-      producto: { id: producto.id, nombre: producto.nombre, precio: producto.precio, presentacion: producto.presentacion }
+      total: totalCents / 100,
+      items: lineas.map(l => ({ id: l.producto.id, nombre: l.producto.nombre, cantidad: l.cantidad, precio: l.producto.precio })),
     });
   } catch (err) {
-    return res.status(500).json({ error: 'Error interno', detalle: String(err && err.message || err) });
+    const status = err && err.status ? err.status : 500;
+    return res.status(status).json({ error: String(err && err.message || err) });
   }
 };
