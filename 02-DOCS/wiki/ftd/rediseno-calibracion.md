@@ -2,6 +2,8 @@
 author: Nicolás P
 branch: feat/rediseno-calibracion
 status: done
+updated: 2026-11-30
+landed_as: "main@20a3cdd (#3 feat(ui): rediseno editorial v4.2, catalogo en WebP y CTA de WhatsApp como enlaces)"
 ---
 # Rediseño visual "Calibración"
 
@@ -144,14 +146,63 @@ También se sacó la regla `.header` duplicada de los 4 HTML: ahora los cuatro l
 `styles.css` (fondo `#3F4A44`, borde 1 px negro). No es unificación — cada bloque conserva lo
 suyo — es dejar de contradecir la hoja global.
 
+## Cierre real
+
+- El rediseño se commiteó y aterrizó en `main` como `20a3cdd` (#3). Incluye también las fuentes
+  auto-hospedadas (`public/fonts/`, 6 woff2) y el cambio del catálogo a WebP.
+- **Sesión 2026-11-30 (post-cierre, ya dentro de #3):** se aplicó la paleta verde opción D
+  (`--placa-honda #2A762E`, banda más saturada, misma luz; neutrales recalibrados) y se re-trabajó
+  el hero de `index.html` a pedido del usuario: la grilla de 2 columnas (herencia del cuadrante)
+  se colapsó a 1 columna centrada (`.hero-cuerpo`), y el título se dejó en negro (`#000`) como
+  prueba aceptada por el usuario. Texto secundario de la banda en blanco para cumplir AA y evitar
+  `gray-on-color`. Contraste verificado en las 4 páginas: 0 fallas. Detector: `styles.css` 0,
+  `productos` 0, `servicios` 0, `bioestimulantes` 0, `index` 1 (`cramped-padding` en
+  `productos-section`, preexistente y fuera de alcance).
+- Pendiente de decisión (no bug): el footer sigue en `#232B26` (no sigue al token de la banda).
+
+## Hallazgos de revisión (reportados 2026-11-30, pendientes)
+
+Revisión manual del usuario sobre el sitio. No se corrigieron en esta sesión; se registran acá
+para trabajarlos. Los marcados "confirmado en código" se verificaron en el repo; los otros quedan
+como reportados.
+
+1. **[confirmado] Acentos rotos en las 7 fichas de producto (`public/producto/*.html`).** Los
+   acentos fueron reemplazados por `?` (el reporte indica 21 por archivo), incluso en `<title>` y
+   `<meta name="description">`. Ejemplos reales: `Abono org?nico bioestimulante`, `Cat?logo`,
+   `Presentaci?n disponible`, `Composici?n`, `Aplicaci?n`, `seg?n tu cultivo`, `pa?s`. La página
+   declara UTF-8; el daño está en el contenido guardado. Afecta las 7 fichas.
+2. **[reportado, producción] Pasarela de pago en modo prueba.** "Pagar con tarjeta" abre Payphone
+   con total marcado `(TEST)` y el enlace de pago vence (`Expired`). Indica credenciales sandbox;
+   no cobraría en real. Confirmar credenciales/ambiente en el despliegue.
+3. **[confirmado] Buscador: concordancia y conteo engañoso.** Con 1 resultado y término, el
+   mensaje arma `que coinciden con "..."` para singular y plural (`public/script.js`, sufijo fijo),
+   y el contador global anuncia "9 productos" aunque 2 entradas son servicios (`productos.json`:
+   7 Cultivos + 2 Servicios). Ajustar pluralización y/o el sustantivo del conteo.
+4. **[confirmado] Ortografía/tildes.** `index.html`: "raíces mas fuertes" (falta tilde en "más"),
+   "Analisis Técnico Zamorano" (falta tilde en "Análisis"). `servicios.html`: "especializta"
+   (debería ser "especialista").
+5. **[confirmado] Enlace que se auto-referencia.** En `servicios.html`, "toma de muestras guiada"
+   enlaza a `servicios.html` (la misma página), sin llevar a un ancla ni a otra página.
+6. **[reportado, confirmar flujo] Campos de entrega del carrito poco claros.** Los campos
+   Nombre/Teléfono/Provincia/Dirección/finca/Notas se envían a `/api/crear-pago`, pero no se
+   incluyen en el mensaje de "Consultar o pedir por WhatsApp" y (según reporte) siguen visibles con
+   el carrito vacío. Riesgo: el usuario cree que los datos viajan por WhatsApp y se pierden.
+7. **[confirmado, matiz] Logo sin texto alternativo útil.** `img/logo.jpg` tiene `alt=""` en las
+   4 páginas (vacío, no ausente). Como marca principal del header, conviene decidir: `alt="CGS Del
+   Ecuador"` (informativo) o dejarlo decorativo a conciencia; hoy queda silencioso para lector de
+   pantalla.
+8. **[reportado, DNS] Dominio apex sin resolver.** `cgsdelcuador.com` (sin `www`) no resuelve; el
+   sitio vivo es `www.cgsdelecuador.com`. Verificar redirección/DNS del apex hacia `www`.
+
 ## Next
 
-Aprobación del usuario, y después commit en `feat/rediseno-calibracion` (nunca a `main`).
-Antes de `git add`, mirar `git status`: en la raíz hay estado local de herramientas ajenas
-(`.opencode/`, `01-TOOLS/`, `02-DOCS/`, `.impeccable/`, `.rsc.json`, `schema.json`) que no debe
-entrar en el commit. Lo que sí entra: los 5 archivos modificados y `public/fonts/` (6 woff2,
-~172 KB).
-
-Queda abierto, por decisión previa y fuera de alcance: la cola #3 (WhatsApp sin contexto),
-#10 (estado de error/vacío sin CSS) y #11 (nav de `bioestimulantes.html`), más el
-`cramped-padding` de `productos-section`.
+- Priorizar la corrección de los hallazgos 1 y 4 (son visibles y dañan confianza: texto roto y
+  faltas de ortografía en páginas públicas). El 1 requiere reescribir los textos con los acentos
+  correctos (no "parchar" el `?`).
+- Definir con el dueño: #3 WhatsApp con contexto completo (botón flotante + CTA genérico del
+  catálogo siguen genéricos), #10 estilos de `.catalogo-estado--error/--vacio`, #11 nav de
+  `bioestimulantes.html`, y si el footer adopta la banda verde.
+- Confirmar en producción/despliegue: credenciales Payphone (hallazgo 2) y redirección del apex
+  (hallazgo 8).
+- Antes de cualquier commit nuevo: trabajar en una rama de feature (nunca en `main`) y no usar
+  `git add -A` (hay estado local de herramientas en la raíz).
